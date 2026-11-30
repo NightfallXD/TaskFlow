@@ -1,0 +1,46 @@
+﻿@model TaskFlow.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="container mt-4">
+
+    <h2>Delete Category</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this category?
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h4>@Model.Name</h4>
+
+            <p>
+                <strong>Description:</strong>
+                @Model.Description
+            </p>
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.CategoryId"
+                  method="post">
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
